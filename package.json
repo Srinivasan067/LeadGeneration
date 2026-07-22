@@ -1,0 +1,27 @@
+{
+  "name": "offshore-intel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Account intelligence engine for offshore team prospecting (POC)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "@fastify/cors": "^9.0.1",
+    "@google/generative-ai": "^0.21.0",
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.1",
+    "mongoose": "^8.7.0",
+    "openai": "^6.47.0",
+    "pdfkit": "^0.19.1",
+    "rss-parser": "^3.13.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(node --check src/config/blocklist.js)",
+      "Bash(node --check src/models/Company.js)",
+      "Bash(node --check src/collectors/googleNewsRss.js)",
+      "Bash(node --check src/collectors/newsApi.js)",
+      "Bash(node --check src/services/prompts.js)",
+      "Bash(node -e ' *)",
+      "Bash(timeout 5 node --watch src/server.js)",
+      "Bash(cat /tmp/server_test.log; echo \"EXIT_CHECK_DONE\")",
+      "Read(//private/tmp/**)",
+      "Bash(node -e \"require\\('dotenv'\\).config\\(\\); console.log\\('MONGODB_URI:', process.env.MONGODB_URI\\); console.log\\('GEMINI_API_KEY:', process.env.GEMINI_API_KEY ? 'set' : 'unset'\\);\")",
+      "Bash(curl -s -m 5 http://localhost:3000/companies)",
+      "Bash(curl -s -m 60 -X POST http://localhost:3000/analyze -H \"Content-Type: application/json\" -d '{\"companyName\": \"Scania\"}')",
+      "Bash(curl -sv -m 90 -X POST http://localhost:3000/analyze -H \"Content-Type: application/json\" -d '{\"companyName\": \"Scania\"}')",
+      "Bash(timeout 15 node -e ' *)",
+      "Bash(node --check src/services/aiProvider.js)",
+      "Bash(curl -s -m 90 -X POST http://localhost:3000/analyze -H \"Content-Type: application/json\" -d '{\"companyName\": \"Scania\"}')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s -m 90 -X POST http://localhost:3000/analyze -H \"Content-Type: application/json\" -d '{\"companyName\": \"Aer Lingus\"}')",
+      "Bash(python3 -c ' *)",
+      "Bash(pkill -f \"node src/server.js\")",
+      "Bash(curl -s -m 120 -w \"\\\\nHTTP_STATUS:%{http_code} TIME:%{time_total}s\\\\n\" -X POST http://localhost:3000/discover -H \"Content-Type: application/json\" -d '{\"segment\":\"B\",\"limit\":6}' -o /tmp/discover_out.json)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -m 10 http://localhost:3000/companies)",
+      "Bash(curl -s -m 120 -X POST http://localhost:3000/analyze -H \"Content-Type: application/json\" -d '{\"companyName\":\"NeuralTrust\"}')"
+    ]
+  }
+}
